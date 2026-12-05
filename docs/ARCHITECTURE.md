@@ -110,3 +110,5 @@ flowchart TB
   - **Layer 3 (`tests/engine.test.ts`, `tests/selectors.test.ts`)**: Pure DOM-free UI selectors (`selectGlobalStatusLabel`, `selectSeatNotifications`, `selectContainmentActionGates`) extracted from `src/pages/SecopsSoarPage.tsx` into `src/engine/secopsSoarSelectors.ts` and engine unit tests.
 
 - **Lease-Boundary Lifecycle (`LabLeaseGuard`)**: Synced `src/components/LabLeaseGuard.tsx` with `onLeaseEnded?: () => void` callback invoked on **End Lab** (`handleRelease()`) and lease expiry transitions.
+
+<!-- lab-shell sync: RoleSwitcherBar personalization (Phase 3) -->
