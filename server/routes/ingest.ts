@@ -1,8 +1,4 @@
-export interface KVNamespace {
-  get(key: string): Promise<string | null>;
-  put(key: string, value: string, options?: { expirationTtl?: number }): Promise<void>;
-  delete(key: string): Promise<void>;
-}
+import type { StateStore } from '@c2pig/lab-runtime';
 
 function sanitizeSessionId(raw: string | null | undefined): string {
   if (!raw || typeof raw !== 'string') return 'demo-visitor';
@@ -21,7 +17,7 @@ export type SoarActionId =
   | 'AGENT_KILL_SWITCH';
 
 export interface SecopsEnv {
-  STATE_KV?: KVNamespace;
+  STATE_KV?: StateStore;
   ENVIRONMENT?: string;
 }
 

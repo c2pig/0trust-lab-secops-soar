@@ -8,7 +8,7 @@ import {
   SoarWebhookDispatch,
   TimelineEntry
 } from '../contracts/secopsSoarContract';
-import { ObservabilitySpan } from '../types';
+import type { ObservabilitySpan } from '@c2pig/lab-shell';
 
 function randomHex(byteCount: number): string {
   const bytes = new Uint8Array(byteCount);

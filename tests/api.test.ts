@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { onRequestPost as containPost } from '../functions/api/secops-soar/contain';
-import { onRequestPost as ingestPost } from '../functions/api/secops-soar/ingest';
-import { MemoryKvAdapter } from '../server/kvAdapter';
+import { onRequestPost as containPost } from '../server/routes/contain';
+import { onRequestPost as ingestPost } from '../server/routes/ingest';
+import { createMockStateStore } from '@c2pig/lab-runtime/testing';
 
 function makePostRequest(url: string, body: unknown, sessionId?: string): Request {
   const headers: Record<string, string> = {
@@ -20,7 +20,7 @@ function makePostRequest(url: string, body: unknown, sessionId?: string): Reques
 
 describe('Lab 6 (secops-soar) API Routes — Layer 2 Integration', () => {
   it('matches Sigma rules on ingest and rejects invalid/benign scenarios', async () => {
-    const kv = new MemoryKvAdapter({ labSlug: 'secops-soar' });
+    const kv = createMockStateStore({ labSlug: 'secops-soar' });
     const sessionId = 'layer2-sigma-session';
 
     // Invalid/benign scenario fails closed with 400 and does not create ACTIVE_INCIDENT
@@ -60,7 +60,7 @@ describe('Lab 6 (secops-soar) API Routes — Layer 2 Integration', () => {
   });
 
   it('enforces SOAR containment idempotency and preserves mttr_ms', async () => {
-    const kv = new MemoryKvAdapter({ labSlug: 'secops-soar' });
+    const kv = createMockStateStore({ labSlug: 'secops-soar' });
     const sessionId = 'layer2-contain-idempotency';
 
     // 1. Ingest incident
@@ -120,7 +120,7 @@ describe('Lab 6 (secops-soar) API Routes — Layer 2 Integration', () => {
   });
 
   it('isolates state across different session IDs', async () => {
-    const kv = new MemoryKvAdapter({ labSlug: 'secops-soar' });
+    const kv = createMockStateStore({ labSlug: 'secops-soar' });
 
     await ingestPost({
       request: makePostRequest(
