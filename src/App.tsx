@@ -1,5 +1,5 @@
 import React from 'react';
-import { LabLeaseGuard } from './shell';
+import { LabLeaseGuard } from '@c2pig/lab-shell';
 import { SecopsSoarPage } from './pages/SecopsSoarPage';
 
 export default function App(): React.ReactElement {

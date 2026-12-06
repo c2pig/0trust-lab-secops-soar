@@ -3,12 +3,16 @@ import { describe, it } from 'node:test';
 import { createCloudRunApp, verifyRouterSecret } from '../server/app';
 import {
   buildKvDocId,
-  FirestoreKvAdapter,
-  MemoryKvAdapter,
+  FirestoreStateStore as FirestoreKvAdapter,
+  resolvePublicOrigin,
   type FirestoreCollectionLike,
   type FirestoreKvDoc
-} from '../server/kvAdapter';
-import { resolvePublicOrigin } from '../server/origin';
+} from '@c2pig/lab-runtime';
+import {
+  assertFailClosedRouterSecret,
+  createMockStateStore
+} from '@c2pig/lab-runtime/testing';
+import { MemoryStateStore as MemoryKvAdapter } from '@c2pig/lab-runtime';
 
 const TEST_ROUTER_SECRET = 'test-router-secret-value-0123456789';
 
@@ -134,6 +138,16 @@ describe('Lab 6 (secops-soar) Cloud Run Adapter — Red-Team & Security Invarian
     assert.equal(json.status, 'ACTIVE_INCIDENT');
     assert.equal(json.sigma_rule_id, 'SIGMA-GEO-002');
     assert.equal(verifyRouterSecret(TEST_ROUTER_SECRET, TEST_ROUTER_SECRET), true);
+
+    await assertFailClosedRouterSecret({
+      createApp: ({ env, kv }) => createCloudRunApp({ env, kv }),
+      apiPath: '/api/secops-soar/ingest',
+      method: 'POST',
+      body: ingestPayload,
+      headers: { 'Content-Type': 'application/json' },
+      labSlug: 'secops-soar'
+    });
+    assert.ok(createMockStateStore({ labSlug: 'secops-soar' }));
   });
 
   it('serves GET /healthz without X-Lab-Router-Secret (Cloud Run probe)', async () => {

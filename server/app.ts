@@ -1,15 +1,14 @@
-import type { Hono } from 'hono';
-import { onRequestPost as containPost } from '../functions/api/secops-soar/contain';
-import {
-  onRequestPost as ingestPost,
-  type SecopsEnv
-} from '../functions/api/secops-soar/ingest';
-import type { KVNamespace } from './kvAdapter';
 import {
   createBaseLabApp,
   verifyRouterSecret,
-  type BaseCloudRunEnv
-} from './runtime';
+  type BaseCloudRunEnv,
+  type StateStore
+} from '@c2pig/lab-runtime';
+import { onRequestPost as containPost } from './routes/contain';
+import {
+  onRequestPost as ingestPost,
+  type SecopsEnv
+} from './routes/ingest';
 
 export { verifyRouterSecret };
 
@@ -17,8 +16,8 @@ export interface CloudRunEnv extends BaseCloudRunEnv, SecopsEnv {}
 
 export function createCloudRunApp(options?: {
   env?: CloudRunEnv;
-  kv?: KVNamespace;
-}): Hono {
+  kv?: StateStore;
+}) {
   return createBaseLabApp<CloudRunEnv>({
     labSlug: 'secops-soar',
     env: options?.env,
