@@ -6,7 +6,7 @@
   "repo": "c2pig/0trust-lab-secops-soar",
   "routePath": "/secops-soar",
   "apiPrefix": "/api/secops-soar",
-  "standaloneUrl": "https://lab.0trust.dev/secops-soar",
+  "standaloneUrl": "https://old-lab.0trust.dev/secops-soar",
   "localDevPort": 5181,
   "archetype": "B",
   "seats": [
